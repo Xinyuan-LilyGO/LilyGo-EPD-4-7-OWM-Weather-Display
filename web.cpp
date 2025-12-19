@@ -180,6 +180,10 @@ void storeConfig()
         {
             doc["schedule_power"]["off_time"] = server.arg(i);
         }
+        else if (server.argName(i).equals("sleep_duration"))
+        {
+            doc["schedule_power"]["sleep_duration"] = server.arg(i);
+        }
     }
 
     configfile = SPIFFS.open("/config.json", FILE_WRITE);

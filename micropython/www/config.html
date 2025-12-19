@@ -175,6 +175,7 @@
                 document.getElementById("ntp_timezone").value = obj.ntp.timezone;
                 document.getElementById("on_time").value = obj.schedule_power.on_time;
                 document.getElementById("off_time").value = obj.schedule_power.off_time;
+                document.getElementById("sleep_duration").value = obj.schedule_power.sleep_duration;
             }
         }
 
@@ -283,6 +284,12 @@
                         <div class='grid5'>Power off time</div>
                         <div class='grid5 text-right text-heavy-gray font16'>
                             <input type="time" class='input-txt' name="off_time" id="off_time">
+                        </div>
+                    </div>
+                    <div class='list-h flex clear'>
+                        <div class='grid5'>Sleep duration (minutes)</div>
+                        <div class='grid5 text-right text-heavy-gray font16'>
+                            <input type="number" class='input-txt' name="sleep_duration" id="sleep_duration" min="0" max="1440" step="1">   
                         </div>
                     </div>
                 </div>

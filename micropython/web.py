@@ -76,6 +76,7 @@ def storeConfig(req):
     j["ntp"]["timezone"] = req.form["ntp_timezone"]
     j["schedule_power"]["on_time"] = req.form["on_time"]
     j["schedule_power"]["off_time"] = req.form["off_time"]
+    j["schedule_power"]["sleep_duration"] = req.form["sleep_duration"]
 
     jsonfile = open('config.json', 'w')
     dump(j, jsonfile)

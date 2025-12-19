@@ -67,7 +67,7 @@ float humidity_readings[max_readings]    = {0};
 float rain_readings[max_readings]        = {0};
 float snow_readings[max_readings]        = {0};
 
-long SleepDuration = 60; // Sleep time in minutes, aligned to the nearest minute boundary, so if 30 will always update at 00 or 30 past the hour
+long SleepDuration = 5; // Sleep time in minutes, aligned to the nearest minute boundary, so if 30 will always update at 00 or 30 past the hour
 int  WakeupHour    = 8;  // Don't wakeup until after 07:00 to save battery power
 int  SleepHour     = 23; // Sleep after 23:00 to save battery power
 long StartTime     = 0;
@@ -142,7 +142,6 @@ void InitialiseSystem()
 {
     StartTime = millis();
     Serial.begin(115200);
-    while (!Serial) ;
     Serial.println(String(__FILE__) + "\nStarting...");
     epd_init();
     framebuffer = (uint8_t *)ps_calloc(sizeof(uint8_t), EPD_WIDTH * EPD_HEIGHT / 2);
@@ -200,6 +199,7 @@ void setup()
 
         // WakeupHour = strtok(json1["schedule_power"]["on_time"].as<const char *>());
         // SleepHour  = json1["schedule_power"]["off_time"].as<String>();
+        SleepDuration = json1["schedule_power"]["sleep_duration"].as<String>().toInt();
 
         if (StartWiFi() == WL_CONNECTED && SetupTime() == true)
         {

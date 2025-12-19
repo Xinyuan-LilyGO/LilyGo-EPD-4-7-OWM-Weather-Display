@@ -1,0 +1,23 @@
+{
+	"WLAN": {
+		"ssid": "abc",
+		"password": "xxx"
+	},
+	"OpenWeather": {
+		"apikey": "xxx",
+		"server": "api.openweathermap.org",
+		"country": "PL",
+		"city": "krakow",
+		"hemisphere": "north",
+		"units": "M"
+	},
+	"ntp": {
+		"server": "0.europe.pool.ntp.org",
+		"timezone": "CET-1CEST,M3.5.0,M10.5.0/3"
+	},
+	"schedule_power": {
+		"on_time": "04:00",
+		"off_time": "23:40",
+		"sleep_duration": "15"
+	}
+}
